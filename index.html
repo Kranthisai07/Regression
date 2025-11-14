@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ML Model Deployment</title>
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+    <script src="app.js"></script>
+</head>
+<body>
+    <h1>Regression/Classification Model</h1>
+    <div id="inputs">
+        <!-- Input fields for features -->
+        <input type="number" id="feature1" placeholder="Feature 1">
+        <input type="number" id="feature2" placeholder="Feature 2">
+        <!-- Add more inputs as needed -->
+        <button onclick="predict()">Predict</button>
+    </div>
+    <div id="output"></div>
+</body>
+</html>
+
