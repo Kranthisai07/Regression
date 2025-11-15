@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PyTorch -> ONNX Regression & Classification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+    <script defer src="app.js"></script>
+    <style>
+        :root {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background: #f7f8fb;
+            color: #1f2430;
+        }
+        body {
+            margin: 0;
+            padding: 0 1rem 2rem;
+        }
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(27, 39, 94, 0.08);
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 1.75rem;
+            color: #0c2340;
+        }
+        section {
+            margin-top: 1.5rem;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        select {
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #d0d7e2;
+            min-width: 260px;
+            font-size: 1rem;
+        }
+        #feature-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .input-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            padding: 0.75rem;
+            border: 1px solid #e3e8f2;
+            border-radius: 10px;
+            background: #fdfdfd;
+        }
+        .input-field label {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .input-field input {
+            padding: 0.45rem 0.5rem;
+            border-radius: 6px;
+            border: 1px solid #cbd3e5;
+            font-size: 0.95rem;
+        }
+        .input-field small {
+            color: #5c6478;
+            font-size: 0.8rem;
+        }
+        button {
+            margin-top: 1rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #3066ff, #4cc9f0);
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: box-shadow 0.2s ease, transform 0.1s ease;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+            box-shadow: none;
+        }
+        .status {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            color: #3a4259;
+        }
+        .status.error {
+            color: #b42318;
+        }
+        #output {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        #probability-list {
+            padding-left: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+        table th, table td {
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        table th {
+            background: #f5f7fb;
+        }
+        .callout {
+            background: #eef5ff;
+            border-left: 4px solid #3066ff;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #26324a;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>End-to-end Tabular ML with PyTorch & ONNX Runtime Web</h1>
+            <p class="callout">
+                Choose a task, enter feature values, and run the deployed ONNX model directly in your browser.
+                Models were trained in PyTorch, exported with ONNX, and evaluated using the metrics below.
+            </p>
+        </header>
+
+        <section class="controls">
+            <label for="task-select"><strong>Model:</strong></label>
+            <select id="task-select">
+                <option value="regression">Regression - California Housing</option>
+                <option value="classification">Classification - Iris Species</option>
+            </select>
+            <div id="status" class="status"></div>
+        </section>
+
+        <section id="dataset-summary"></section>
+
+        <section id="input-panel">
+            <div id="feature-inputs"></div>
+            <button id="predict-btn" type="button">Run Prediction</button>
+            <div id="output"></div>
+            <div id="probability-output"></div>
+        </section>
+
+        <section id="metrics-panel">
+            <h2>Model comparison</h2>
+            <div id="metrics-table"></div>
+        </section>
+    </main>
+</body>
+</html>
+

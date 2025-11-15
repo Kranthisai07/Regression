@@ -1,0 +1,254 @@
+{
+  "regression": {
+    "task": "regression",
+    "dataset": "California Housing",
+    "target": "Median house value (x100k USD)",
+    "modelPath": "regression_model.onnx",
+    "bestModel": "DeepDropoutMLP",
+    "featureMetadata": [
+      {
+        "id": "MedInc",
+        "label": "Median Income (x$10k)",
+        "description": "Median income of block group in tens of thousands of USD.",
+        "placeholder": "3.5",
+        "index": 0,
+        "min": 0.4999000132083893,
+        "max": 15.000100135803223
+      },
+      {
+        "id": "HouseAge",
+        "label": "Median House Age",
+        "description": "Median age of houses in the block group.",
+        "placeholder": "28",
+        "index": 1,
+        "min": 1.0,
+        "max": 52.0
+      },
+      {
+        "id": "AveRooms",
+        "label": "Average Rooms",
+        "description": "Average number of rooms per household.",
+        "placeholder": "6.5",
+        "index": 2,
+        "min": 0.8888888955116272,
+        "max": 141.90908813476562
+      },
+      {
+        "id": "AveBedrms",
+        "label": "Average Bedrooms",
+        "description": "Average number of bedrooms per household.",
+        "placeholder": "1.0",
+        "index": 3,
+        "min": 0.3333333432674408,
+        "max": 25.636363983154297
+      },
+      {
+        "id": "Population",
+        "label": "Population",
+        "description": "Block group population.",
+        "placeholder": "1500",
+        "index": 4,
+        "min": 3.0,
+        "max": 35682.0
+      },
+      {
+        "id": "AveOccup",
+        "label": "Average Occupancy",
+        "description": "Average household occupancy.",
+        "placeholder": "3.0",
+        "index": 5,
+        "min": 0.692307710647583,
+        "max": 1243.3333740234375
+      },
+      {
+        "id": "Latitude",
+        "label": "Latitude",
+        "description": "Block group latitude.",
+        "placeholder": "34.2",
+        "index": 6,
+        "min": 32.54999923706055,
+        "max": 41.95000076293945
+      },
+      {
+        "id": "Longitude",
+        "label": "Longitude",
+        "description": "Block group longitude.",
+        "placeholder": "-118.4",
+        "index": 7,
+        "min": -124.3499984741211,
+        "max": -114.30999755859375
+      }
+    ],
+    "metrics": [
+      {
+        "model": "LinearBaseline",
+        "metrics": {
+          "mse": 0.5565555691719055,
+          "mae": 0.5334873199462891,
+          "r2": 0.575281023979187
+        },
+        "final_train_loss": 0.5181256957756456,
+        "final_val_loss": 0.5565555615480556
+      },
+      {
+        "model": "WideMLP",
+        "metrics": {
+          "mse": 0.2729477286338806,
+          "mae": 0.35560110211372375,
+          "r2": 0.7917079925537109
+        },
+        "final_train_loss": 0.29387018269346665,
+        "final_val_loss": 0.2729477137327194
+      },
+      {
+        "model": "DeepDropoutMLP",
+        "metrics": {
+          "mse": 0.2652798891067505,
+          "mae": 0.346321702003479,
+          "r2": 0.7975594401359558
+        },
+        "final_train_loss": 0.2842377116975858,
+        "final_val_loss": 0.2652799415495969
+      }
+    ]
+  },
+  "classification": {
+    "task": "classification",
+    "dataset": "Iris Flowers",
+    "target": "Species",
+    "modelPath": "classification_model.onnx",
+    "bestModel": "CompactMLP",
+    "featureMetadata": [
+      {
+        "id": "sepal_length_cm",
+        "label": "Sepal Length (cm)",
+        "description": "Length of sepals.",
+        "placeholder": "5.8",
+        "index": 0,
+        "min": 4.300000190734863,
+        "max": 7.900000095367432
+      },
+      {
+        "id": "sepal_width_cm",
+        "label": "Sepal Width (cm)",
+        "description": "Width of sepals.",
+        "placeholder": "3.0",
+        "index": 1,
+        "min": 2.0,
+        "max": 4.400000095367432
+      },
+      {
+        "id": "petal_length_cm",
+        "label": "Petal Length (cm)",
+        "description": "Length of petals.",
+        "placeholder": "4.2",
+        "index": 2,
+        "min": 1.100000023841858,
+        "max": 6.900000095367432
+      },
+      {
+        "id": "petal_width_cm",
+        "label": "Petal Width (cm)",
+        "description": "Width of petals.",
+        "placeholder": "1.3",
+        "index": 3,
+        "min": 0.10000000149011612,
+        "max": 2.5
+      }
+    ],
+    "classLabels": [
+      "setosa",
+      "versicolor",
+      "virginica"
+    ],
+    "metrics": [
+      {
+        "model": "LogisticRegression",
+        "metrics": {
+          "accuracy": 0.8333333333333334,
+          "f1_macro": 0.8294970161977835,
+          "f1_weighted": 0.8294970161977834,
+          "f1_micro": 0.8333333333333334,
+          "confusion_matrix": [
+            [
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              4
+            ],
+            [
+              0,
+              1,
+              9
+            ]
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n           0       1.00      1.00      1.00        10\n           1       0.86      0.60      0.71        10\n           2       0.69      0.90      0.78        10\n\n    accuracy                           0.83        30\n   macro avg       0.85      0.83      0.83        30\nweighted avg       0.85      0.83      0.83        30\n"
+        },
+        "final_train_loss": 0.3872766395409902,
+        "final_val_loss": 0.43120887875556946
+      },
+      {
+        "model": "CompactMLP",
+        "metrics": {
+          "accuracy": 0.9666666666666667,
+          "f1_macro": 0.9665831244778612,
+          "f1_weighted": 0.9665831244778613,
+          "f1_micro": 0.9666666666666667,
+          "confusion_matrix": [
+            [
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              9,
+              1
+            ],
+            [
+              0,
+              0,
+              10
+            ]
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n           0       1.00      1.00      1.00        10\n           1       1.00      0.90      0.95        10\n           2       0.91      1.00      0.95        10\n\n    accuracy                           0.97        30\n   macro avg       0.97      0.97      0.97        30\nweighted avg       0.97      0.97      0.97        30\n"
+        },
+        "final_train_loss": 0.07622304807106654,
+        "final_val_loss": 0.09127947688102722
+      },
+      {
+        "model": "DeepClassifier",
+        "metrics": {
+          "accuracy": 0.9666666666666667,
+          "f1_macro": 0.9665831244778612,
+          "f1_weighted": 0.9665831244778613,
+          "f1_micro": 0.9666666666666667,
+          "confusion_matrix": [
+            [
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              9,
+              1
+            ],
+            [
+              0,
+              0,
+              10
+            ]
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n           0       1.00      1.00      1.00        10\n           1       1.00      0.90      0.95        10\n           2       0.91      1.00      0.95        10\n\n    accuracy                           0.97        30\n   macro avg       0.97      0.97      0.97        30\nweighted avg       0.97      0.97      0.97        30\n"
+        },
+        "final_train_loss": 0.05307205744708578,
+        "final_val_loss": 0.11001445353031158
+      }
+    ]
+  }
+}
