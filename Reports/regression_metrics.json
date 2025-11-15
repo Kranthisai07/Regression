@@ -1,0 +1,36 @@
+{
+  "dataset": "California Housing",
+  "target": "Median house value (x100k USD)",
+  "results": [
+    {
+      "model": "LinearBaseline",
+      "metrics": {
+        "mse": 0.5565555691719055,
+        "mae": 0.5334873199462891,
+        "r2": 0.575281023979187
+      },
+      "final_train_loss": 0.5181256957756456,
+      "final_val_loss": 0.5565555615480556
+    },
+    {
+      "model": "WideMLP",
+      "metrics": {
+        "mse": 0.2729477286338806,
+        "mae": 0.35560110211372375,
+        "r2": 0.7917079925537109
+      },
+      "final_train_loss": 0.29387018269346665,
+      "final_val_loss": 0.2729477137327194
+    },
+    {
+      "model": "DeepDropoutMLP",
+      "metrics": {
+        "mse": 0.2652798891067505,
+        "mae": 0.346321702003479,
+        "r2": 0.7975594401359558
+      },
+      "final_train_loss": 0.2842377116975858,
+      "final_val_loss": 0.2652799415495969
+    }
+  ]
+}

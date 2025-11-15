@@ -1,0 +1,93 @@
+{
+  "dataset": "Iris",
+  "target": "Species",
+  "results": [
+    {
+      "model": "LogisticRegression",
+      "metrics": {
+        "accuracy": 0.8333333333333334,
+        "f1_macro": 0.8294970161977835,
+        "f1_weighted": 0.8294970161977834,
+        "f1_micro": 0.8333333333333334,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            4
+          ],
+          [
+            0,
+            1,
+            9
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n           0       1.00      1.00      1.00        10\n           1       0.86      0.60      0.71        10\n           2       0.69      0.90      0.78        10\n\n    accuracy                           0.83        30\n   macro avg       0.85      0.83      0.83        30\nweighted avg       0.85      0.83      0.83        30\n"
+      },
+      "final_train_loss": 0.3872766395409902,
+      "final_val_loss": 0.43120887875556946
+    },
+    {
+      "model": "CompactMLP",
+      "metrics": {
+        "accuracy": 0.9666666666666667,
+        "f1_macro": 0.9665831244778612,
+        "f1_weighted": 0.9665831244778613,
+        "f1_micro": 0.9666666666666667,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            1
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n           0       1.00      1.00      1.00        10\n           1       1.00      0.90      0.95        10\n           2       0.91      1.00      0.95        10\n\n    accuracy                           0.97        30\n   macro avg       0.97      0.97      0.97        30\nweighted avg       0.97      0.97      0.97        30\n"
+      },
+      "final_train_loss": 0.07622304807106654,
+      "final_val_loss": 0.09127947688102722
+    },
+    {
+      "model": "DeepClassifier",
+      "metrics": {
+        "accuracy": 0.9666666666666667,
+        "f1_macro": 0.9665831244778612,
+        "f1_weighted": 0.9665831244778613,
+        "f1_micro": 0.9666666666666667,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            1
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n           0       1.00      1.00      1.00        10\n           1       1.00      0.90      0.95        10\n           2       0.91      1.00      0.95        10\n\n    accuracy                           0.97        30\n   macro avg       0.97      0.97      0.97        30\nweighted avg       0.97      0.97      0.97        30\n"
+      },
+      "final_train_loss": 0.05307205744708578,
+      "final_val_loss": 0.11001445353031158
+    }
+  ]
+}
